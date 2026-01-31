@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Kokuyo 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Kanit', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(180deg, #ffb6d9, #ffe6f3, #ffffff);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+h1 {
+    margin-top: 25px;
+    font-size: 28px;
+    color: #ff2f92;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.gallery {
+    padding: 15px;
+}
+
+/* ===== FLIP CARD ===== */
+.card {
+    width: 100%;
+    height: 550px;   /* ยาวขึ้นให้เป็นแนวตั้ง */
+    perspective: 1000px;
+    margin-bottom: 18px;
+}
+
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.card.flip .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    backface-visibility: hidden;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+.card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-back {
+    background: linear-gradient(135deg, #ff80bf, #ff4da6);
+    color: white;
+    transform: rotateY(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.typeText {
+    border-right: 2px solid white;
+    white-space: pre-wrap;
+}
+
+/* ข้อความ */
+.message {
+    font-size: 16px;
+    padding: 0 20px;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* ปุ่ม */
+button {
+    margin-top: 20px;
+    width: 80%;
+    max-width: 280px;
+    padding: 14px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg, #ff4da6, #ff80bf);
+    color: white;
+    box-shadow: 0 6px 15px rgba(255,0,128,0.3);
+}
+
+#secret {
+    display: none;
+    margin-top: 20px;
+    font-size: 20px;
+    color: #ff0066;
+}
+
+/* หัวใจ */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    color: #ff4da6;
+    animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+footer {
+    margin: 30px 0;
+    font-size: 12px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ถึงเรย์คนพิเศษ 💕</h1>
+<div class="subtitle">เว็บเล็ก ๆ ที่ตั้งใจทำให้เธอ</div>
+
+<div class="gallery">
+
+<!-- CARD 1 -->
+<div class="card" onclick="flipCard(this,'รู้มั้ย…รอยยิ้มของเธอทำให้วันธรรมดาของเราดีขึ้นทุกวันเลย')">
+  <div class="card-inner">
+    <div class="card-front"><img src="1.jpg"></div>
+    <div class="card-back"><div class="typeText"></div></div>
+  </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="card" onclick="flipCard(this,'เราอาจไม่ได้พูดเก่ง แต่เราดีใจทุกครั้งที่ได้เห็นเธอจริง ๆ')">
+  <div class="card-inner">
+    <div class="card-front"><img src="2.jpg"></div>
+    <div class="card-back"><div class="typeText"></div></div>
+  </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card" onclick="flipCard(this,'ถ้าวันไหนเธอเหนื่อย ยังมีเราคอยเป็นกำลังใจให้เสมอ')">
+  <div class="card-inner">
+    <div class="card-front"><img src="3.jpg"></div>
+    <div class="card-back"><div class="typeText"></div></div>
+  </div>
+</div>
+
+<!-- CARD 4 -->
+<div class="card" onclick="flipCard(this,'เธออาจไม่รู้…แต่ทุกครั้งที่เห็นเธอ เราเผลอยิ้มทุกทีเลย')">
+  <div class="card-inner">
+    <div class="card-front"><img src="4.jpg"></div>
+    <div class="card-back"><div class="typeText"></div></div>
+  </div>
+</div>
+
+<!-- CARD 5 -->
+<div class="card" onclick="flipCard(this,'เราไม่ได้ชอบแค่รูปเธอ แต่ชอบเวลาที่เธอเป็นตัวเองมากกว่า')">
+  <div class="card-inner">
+    <div class="card-front"><img src="5.jpg"></div>
+    <div class="card-back"><div class="typeText"></div></div>
+  </div>
+</div>
+
+<!-- CARD 6 -->
+<div class="card" onclick="flipCard(this,'ไม่รู้อนาคตจะเป็นยังไง แต่ตอนนี้เราดีใจที่ได้รู้จักเธอจริง ๆ')">
+  <div class="card-inner">
+    <div class="card-front"><img src="6.jpg"></div>
+    <div class="card-back"><div class="typeText"></div></div>
+  </div>
+</div>
+
+</div>
+
+
+<div class="message">
+ตั้งแต่วันที่ได้รู้จักเธอ โลกเราก็ดูสดใสขึ้นทุกวัน 😊
+</div>
+
+<button onclick="showLove()">กดดูความลับ 💌</button>
+<div id="secret">เราแอบชอบเธอนะ ❤️</div>
+
+<footer>Made with 💖</footer>
+
+<script>
+function showLove() {
+    document.getElementById("secret").style.display = "block";
+}
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 15 + 12) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}, 900);
+
+function flipCard(card, text) {
+    if (card.classList.contains("flip")) return;
+    card.classList.add("flip");
+    const box = card.querySelector(".typeText");
+    typeWriter(box, text, 35);
+}
+
+function typeWriter(el, text, speed) {
+    let i = 0;
+    el.innerHTML = "";
+    const timer = setInterval(() => {
+        el.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(timer);
+    }, speed);
+}
+</script>
+
+</body>
+</html>
